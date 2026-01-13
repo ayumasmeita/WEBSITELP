@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pendaftaran Kunjungan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="app-header">
+    <div class="logo">👥</div>
+    <div>
+      <h1>Pendaftaran Kunjungan</h1>
+      <p>Lapas Kelas IIA Kerobokan</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-title">Form Kunjungan</div>
+    <div class="form-desc">
+      Lengkapi data kunjungan sesuai jadwal.
+    </div>
+
+    <label>Jumlah Pengikut</label>
+    <input type="number" id="pengikut" placeholder="Contoh: 2">
+
+    <label>Tanggal Kunjungan</label>
+    <input type="date" id="tanggal">
+
+    <label>Sesi Kunjungan</label>
+    <select id="sesi">
+      <option value="">-- Pilih Sesi --</option>
+      <option value="Pagi (09.00 – 11.30)">Sesi Pagi (09.00 – 11.30)</option>
+      <option value="Siang (13.00 – 14.30)">Sesi Siang (13.00 – 14.30)</option>
+    </select>
+
+    <label>Jam Kunjungan</label>
+    <select id="jam">
+      <option value="">-- Pilih Jam --</option>
+      <option value="09.00 – 10.00">09.00 – 10.00</option>
+      <option value="10.00 – 11.00">10.00 – 11.00</option>
+      <option value="13.00 – 14.00">13.00 – 14.00</option>
+    </select>
+
+    <button class="btn-full" id="btnDaftar">
+      ➜ Simpan & Cetak Tiket
+    </button>
+  </div>
+
+</div>
+
+<script>
+document.getElementById("btnDaftar").addEventListener("click", function () {
+
+  const pengikut = document.getElementById("pengikut").value;
+  const tanggal = document.getElementById("tanggal").value;
+  const sesi = document.getElementById("sesi").value;
+  const jam = document.getElementById("jam").value;
+
+  if (!pengikut || !tanggal || !sesi || !jam) {
+    alert("⚠️ Semua data wajib diisi");
+    return;
+  }
+
+  let kuota = JSON.parse(localStorage.getItem("kuota_kunjungan") || "{}");
+  const key = tanggal + "_" + jam;
+
+  if (!kuota[key]) kuota[key] = 0;
+
+  if (kuota[key] >= 30) {
+    alert("❌ Kuota pada jam ini sudah penuh");
+    return;
+  }
+
+  kuota[key]++;
+  localStorage.setItem("kuota_kunjungan", JSON.stringify(kuota));
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const tiket = {
+    nama: user.nama,
+    wbp: user.wbp,
+    tanggal,
+    sesi,
+    jam,
+    pengikut,
+    antrean: kuota[key],
+    dibuat: new Date().toLocaleString()
+  };
+
+  localStorage.setItem("tiket_kunjungan", JSON.stringify(tiket));
+
+  location.href = "tiket_kunjungan.html";
+});
+</script>
+
+</body>
+</html>

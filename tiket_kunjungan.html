@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tiket Kunjungan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="app-header">
+    <div class="logo">🎫</div>
+    <div>
+      <h1>Tiket Kunjungan</h1>
+      <p>Simpan & tunjukkan ke petugas</p>
+    </div>
+  </div>
+
+  <div class="ticket" id="tiketBox"></div>
+
+  <button class="btn-full" onclick="downloadPDF()">
+    📥 Unduh Tiket (PDF)
+  </button>
+
+  <a href="dashboard.html" class="btn-full">
+    ➜ Kembali ke Menu
+  </a>
+
+</div>
+
+<script>
+const t = JSON.parse(localStorage.getItem("tiket_kunjungan"));
+
+document.getElementById("tiketBox").innerHTML = `
+  <h2>Tiket Kunjungan</h2>
+
+  <div class="row"><span>Nama</span><b>${t.nama}</b></div>
+  <div class="row"><span>WBP</span><b>${t.wbp}</b></div>
+  <div class="row"><span>Tanggal</span><b>${t.tanggal}</b></div>
+  <div class="row"><span>Sesi</span><b>${t.sesi}</b></div>
+  <div class="row"><span>Jam</span><b>${t.jam}</b></div>
+  <div class="row"><span>Pengikut</span><b>${t.pengikut}</b></div>
+  <div class="row"><span>No Antrean</span><b>${t.antrean}</b></div>
+
+  <hr style="margin:14px 0;border:none;border-top:1px dashed rgba(255,255,255,.4)">
+
+  <div style="text-align:center">
+    <small>Barcode Kunjungan</small>
+    <div style="background:#fff;color:#000;padding:10px;border-radius:8px;font-weight:700;margin-top:8px">
+      ||| || || ||| ||
+    </div>
+  </div>
+`;
+
+function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+
+  pdf.text("TIKET KUNJUNGAN LAPAS IIA KEROBOKAN", 20, 20);
+  pdf.text(`Nama Pengunjung : ${t.nama}`, 20, 35);
+  pdf.text(`Nama WBP        : ${t.wbp}`, 20, 45);
+  pdf.text(`Tanggal         : ${t.tanggal}`, 20, 55);
+  pdf.text(`Sesi            : ${t.sesi}`, 20, 65);
+  pdf.text(`Jam             : ${t.jam}`, 20, 75);
+  pdf.text(`Jumlah Pengikut : ${t.pengikut}`, 20, 85);
+  pdf.text(`No Antrean      : ${t.antrean}`, 20, 95);
+
+  pdf.text("Barcode:", 20, 115);
+  pdf.text("||| || || ||| ||", 20, 125);
+
+  pdf.save("Tiket_Kunjungan.pdf");
+}
+</script>
+
+</body>
+</html>

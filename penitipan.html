@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Penitipan Barang</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="app-header">
+    <div class="logo">📦</div>
+    <div>
+      <h1>Penitipan Barang</h1>
+      <p>Lapas Kelas IIA Kerobokan</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-title">Form Penitipan Barang</div>
+    <div class="form-desc">
+      Isi data penitipan sesuai ketentuan yang berlaku.
+    </div>
+
+    <label>Nama Warga Binaan</label>
+    <input type="text" id="wbp" placeholder="Nama WBP">
+
+    <label>Jenis Barang</label>
+    <select id="jenis">
+      <option value="">-- Pilih Jenis --</option>
+      <option>Makanan</option>
+      <option>Pakaian</option>
+      <option>Alat Mandi</option>
+      <option>Obat-obatan</option>
+      <option>Lainnya</option>
+    </select>
+
+    <label>Jumlah Barang</label>
+    <input type="number" id="jumlah" placeholder="Contoh: 3">
+
+    <label>Tanggal Penitipan</label>
+    <input type="date" id="tanggal">
+
+    <label>Keterangan (Opsional)</label>
+    <textarea id="ket" placeholder="Contoh: makanan kering"></textarea>
+
+    <button class="btn-full" id="btnTitip">
+      ➜ Simpan & Cetak Tiket
+    </button>
+  </div>
+
+</div>
+
+<script>
+document.getElementById("btnTitip").addEventListener("click", function () {
+
+  const wbp = document.getElementById("wbp").value;
+  const jenis = document.getElementById("jenis").value;
+  const jumlah = document.getElementById("jumlah").value;
+  const tanggal = document.getElementById("tanggal").value;
+  const ket = document.getElementById("ket").value;
+
+  if (!wbp || !jenis || !jumlah || !tanggal) {
+    alert("⚠️ Data wajib diisi");
+    return;
+  }
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const tiket = {
+    nama: user.nama,
+    wbp,
+    jenis,
+    jumlah,
+    tanggal,
+    ket,
+    waktu: new Date().toLocaleString(),
+    antrean: Math.floor(Math.random() * 900) + 100
+  };
+
+  localStorage.setItem("tiket_penitipan", JSON.stringify(tiket));
+
+  location.href = "tiket_penitipan.html";
+});
+</script>
+
+</body>
+</html>

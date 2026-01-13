@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrasi - SIPENA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="app-header">
+    <div class="logo">🛡️</div>
+    <div>
+      <h1>Registrasi</h1>
+      <p>SIPENA Kerobokan</p>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-card">
+    <div class="form-title">Buat Akun</div>
+    <div class="form-desc">Lengkapi data berikut</div>
+
+    <!-- PENTING: TIDAK pakai action -->
+    <form onsubmit="event.preventDefault(); register();">
+
+      <label>Nama Lengkap</label>
+      <input id="nama" placeholder="Nama sesuai KTP" required>
+
+      <label>NIK</label>
+      <input id="nik" placeholder="16 digit NIK" maxlength="16" required>
+
+      <label>Nama WBP</label>
+      <input id="wbp" placeholder="Nama Warga Binaan" required>
+
+      <label>Username</label>
+      <input id="username" placeholder="Username login" required>
+
+      <label>Password</label>
+      <input id="password" type="password" placeholder="Password" required>
+
+      <!-- TOMBOL -->
+      <button class="btn-full" type="submit">
+        👤 Daftar
+      </button>
+
+    </form>
+  </div>
+
+</div>
+
+<!-- WAJIB: script di PALING BAWAH -->
+<script src="script.js"></script>
+</body>
+</html>
